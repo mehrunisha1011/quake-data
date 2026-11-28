@@ -1,0 +1,469 @@
+{
+ "sample": false,
+ "experimental": true,
+ "generated_at": "2026-11-28T18:39:26Z",
+ "disclaimer": "Experimental activity-based forecast. Earthquakes cannot be predicted; do not use for safety decisions.",
+ "regions": [
+  {
+   "region_id": "socal",
+   "name": "Southern California",
+   "center": [
+    -118.0,
+    34.5
+   ],
+   "target": "at least one M>=4.5 quake in the zone within 14 days",
+   "feature_min_magnitude": 2.0,
+   "catalog_through": "2026-11-28",
+   "windows": {
+    "train": 5739,
+    "validation": 1082,
+    "test": 2875
+   },
+   "base_rate": {
+    "train": 0.1014,
+    "test": 0.112
+   },
+   "models": {
+    "climatology": {
+     "brier": 0.0996,
+     "log_loss": 0.3513,
+     "auc": 0.5,
+     "brier_skill_vs_climatology": 0.0,
+     "skill_ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "clustering": {
+     "brier": 0.0964,
+     "log_loss": 0.3411,
+     "auc": 0.6179929592027891,
+     "brier_skill_vs_climatology": 0.0315,
+     "skill_ci95": [
+      -0.0774,
+      0.1455
+     ],
+     "alert_rule": "alert when probability >= 0.094 (top 10% of validation days)",
+     "share_of_test_days_alerted": 0.35,
+     "precision": 0.179,
+     "recall": 0.559,
+     "lift_vs_random": 1.6,
+     "reliability_deciles": [
+      {
+       "mean_predicted": 0.051,
+       "observed": 0.118,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.06,
+       "observed": 0.066,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.065,
+       "observed": 0.066,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.07,
+       "observed": 0.056,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.076,
+       "observed": 0.059,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.083,
+       "observed": 0.069,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.094,
+       "observed": 0.115,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.111,
+       "observed": 0.188,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.138,
+       "observed": 0.192,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.326,
+       "observed": 0.191,
+       "n": 288
+      }
+     ]
+    },
+    "clustering_plus_b_value": {
+     "brier": 0.0993,
+     "log_loss": 0.3483,
+     "auc": 0.5985456155588481,
+     "brier_skill_vs_climatology": 0.0024,
+     "skill_ci95": [
+      -0.135,
+      0.1305
+     ],
+     "alert_rule": "alert when probability >= 0.105 (top 10% of validation days)",
+     "share_of_test_days_alerted": 0.328,
+     "precision": 0.172,
+     "recall": 0.503,
+     "lift_vs_random": 1.54,
+     "reliability_deciles": [
+      {
+       "mean_predicted": 0.049,
+       "observed": 0.097,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.063,
+       "observed": 0.087,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.071,
+       "observed": 0.069,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.076,
+       "observed": 0.08,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.082,
+       "observed": 0.08,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.091,
+       "observed": 0.062,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.102,
+       "observed": 0.122,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.123,
+       "observed": 0.177,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.153,
+       "observed": 0.16,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.375,
+       "observed": 0.184,
+       "n": 288
+      }
+     ]
+    }
+   },
+   "current_forecast": {
+    "probability_pct": 7.6,
+    "climatology_pct": 10.1,
+    "note": "experimental; compare with climatology and the test skill above"
+   },
+   "notes": [
+    "322 of 2875 test windows contained a target quake; windows overlap, so independent evidence is much smaller.",
+    "Probabilities are from a clustering (aftershock-style) model. They are not predictions of a specific quake."
+   ]
+  },
+  {
+   "region_id": "japan",
+   "name": "Central / NE Japan",
+   "center": [
+    139.5,
+    37.5
+   ],
+   "target": "at least one M>=5.5 quake in the zone within 14 days",
+   "feature_min_magnitude": 4.5,
+   "catalog_through": "2026-11-28",
+   "windows": {
+    "train": 5739,
+    "validation": 1082,
+    "test": 2875
+   },
+   "base_rate": {
+    "train": 0.2432,
+    "test": 0.1666
+   },
+   "models": {
+    "climatology": {
+     "brier": 0.1447,
+     "log_loss": 0.4678,
+     "auc": 0.5,
+     "brier_skill_vs_climatology": 0.0,
+     "skill_ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "clustering": {
+     "brier": 0.1462,
+     "log_loss": 0.4714,
+     "auc": 0.5128598115857675,
+     "brier_skill_vs_climatology": -0.0103,
+     "skill_ci95": [
+      -0.0428,
+      0.0237
+     ],
+     "alert_rule": "alert when probability >= 0.322 (top 10% of validation days)",
+     "share_of_test_days_alerted": 0.072,
+     "precision": 0.223,
+     "recall": 0.096,
+     "lift_vs_random": 1.34,
+     "reliability_deciles": [
+      {
+       "mean_predicted": 0.169,
+       "observed": 0.219,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.196,
+       "observed": 0.153,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.209,
+       "observed": 0.17,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.221,
+       "observed": 0.115,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.232,
+       "observed": 0.125,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.242,
+       "observed": 0.153,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.254,
+       "observed": 0.15,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.268,
+       "observed": 0.191,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.288,
+       "observed": 0.171,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.351,
+       "observed": 0.219,
+       "n": 288
+      }
+     ]
+    },
+    "clustering_plus_b_value": {
+     "brier": 0.147,
+     "log_loss": 0.4735,
+     "auc": 0.5032073288466163,
+     "brier_skill_vs_climatology": -0.0159,
+     "skill_ci95": [
+      -0.0539,
+      0.0233
+     ],
+     "alert_rule": "alert when probability >= 0.320 (top 10% of validation days)",
+     "share_of_test_days_alerted": 0.068,
+     "precision": 0.21,
+     "recall": 0.086,
+     "lift_vs_random": 1.26,
+     "reliability_deciles": [
+      {
+       "mean_predicted": 0.172,
+       "observed": 0.219,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.2,
+       "observed": 0.15,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.214,
+       "observed": 0.191,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.226,
+       "observed": 0.105,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.236,
+       "observed": 0.108,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.246,
+       "observed": 0.153,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.256,
+       "observed": 0.244,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.269,
+       "observed": 0.149,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.286,
+       "observed": 0.164,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.365,
+       "observed": 0.184,
+       "n": 288
+      }
+     ]
+    }
+   },
+   "current_forecast": {
+    "probability_pct": 19.8,
+    "climatology_pct": 24.3,
+    "note": "experimental; compare with climatology and the test skill above"
+   },
+   "notes": [
+    "479 of 2875 test windows contained a target quake; windows overlap, so independent evidence is much smaller.",
+    "Probabilities are from a clustering (aftershock-style) model. They are not predictions of a specific quake.",
+    "USGS records small quakes completely only above about M4 here, so b-value and micro-quake features are weak."
+   ]
+  },
+  {
+   "region_id": "ne_india",
+   "name": "NE India / Indo-Burma",
+   "center": [
+    92.0,
+    25.25
+   ],
+   "target": "at least one M>=5.5 quake in the zone within 14 days",
+   "feature_min_magnitude": 4.0,
+   "catalog_through": "2026-11-28",
+   "windows": {
+    "train": 5739,
+    "validation": 1082,
+    "test": 2875
+   },
+   "base_rate": {
+    "train": 0.0542,
+    "test": 0.073
+   },
+   "models": {
+    "climatology": {
+     "brier": 0.0681,
+     "log_loss": 0.2646,
+     "auc": 0.5,
+     "brier_skill_vs_climatology": 0.0,
+     "skill_ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "clustering": {
+     "brier": 0.0683,
+     "log_loss": 0.2655,
+     "auc": 0.5110158134548378,
+     "brier_skill_vs_climatology": -0.0035,
+     "skill_ci95": [
+      -0.0168,
+      0.0057
+     ],
+     "alert_rule": "alert when probability >= 0.074 (top 10% of validation days)",
+     "share_of_test_days_alerted": 0.139,
+     "precision": 0.048,
+     "recall": 0.09,
+     "lift_vs_random": 0.66,
+     "reliability_deciles": [
+      {
+       "mean_predicted": 0.048,
+       "observed": 0.09,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.051,
+       "observed": 0.077,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.053,
+       "observed": 0.024,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.055,
+       "observed": 0.045,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.057,
+       "observed": 0.052,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.059,
+       "observed": 0.128,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.063,
+       "observed": 0.094,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.066,
+       "observed": 0.101,
+       "n": 288
+      },
+      {
+       "mean_predicted": 0.073,
+       "observed": 0.084,
+       "n": 287
+      },
+      {
+       "mean_predicted": 0.1,
+       "observed": 0.035,
+       "n": 288
+      }
+     ]
+    }
+   },
+   "current_forecast": {
+    "probability_pct": 4.8,
+    "climatology_pct": 5.4,
+    "note": "experimental; compare with climatology and the test skill above"
+   },
+   "notes": [
+    "210 of 2875 test windows contained a target quake; windows overlap, so independent evidence is much smaller.",
+    "Probabilities are from a clustering (aftershock-style) model. They are not predictions of a specific quake.",
+    "b-value could not be computed: fewer than 50 quakes per 90 days above the feature magnitude.",
+    "USGS records small quakes completely only above about M4 here, so b-value and micro-quake features are weak."
+   ]
+  }
+ ]
+}
