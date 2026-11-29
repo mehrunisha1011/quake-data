@@ -1,0 +1,40 @@
+name: refresh
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas scipy numpy
+      - uses: actions/cache@v4
+        with:
+          path: |
+            data/quakes/*.csv.gz
+            data/quakes/*.meta.json
+          key: quakes-${{ github.run_id }}
+          restore-keys: quakes-
+      - run: python scripts/quakes_update.py
+      - run: python scripts/quakes_model.py
+      - name: Publish
+        run: |
+          mkdir -p final
+          cp data/exports/quakes/model_validation.json data/exports/quakes/recent_quakes.json final/
+          git config user.name "refresh-bot"
+          git config user.email "refresh-bot@users.noreply.github.com"
+          git add final
+          if ! git diff --cached --quiet; then
+            git commit -m "refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
