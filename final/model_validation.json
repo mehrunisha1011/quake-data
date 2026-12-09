@@ -1,7 +1,7 @@
 {
  "sample": false,
  "experimental": true,
- "generated_at": "2026-12-09T02:38:14Z",
+ "generated_at": "2026-12-09T16:44:06Z",
  "disclaimer": "Experimental activity-based forecast. Earthquakes cannot be predicted; do not use for safety decisions.",
  "regions": [
   {
@@ -170,8 +170,8 @@
     }
    },
    "current_forecast": {
-    "as_of": "2026-12-09T02:38Z",
-    "probability_pct": 12.4,
+    "as_of": "2026-12-09T16:44Z",
+    "probability_pct": 12.0,
     "climatology_pct": 10.1,
     "note": "experimental; compare with climatology and the test skill above"
    },
@@ -346,8 +346,8 @@
     }
    },
    "current_forecast": {
-    "as_of": "2026-12-09T02:38Z",
-    "probability_pct": 17.3,
+    "as_of": "2026-12-09T16:44Z",
+    "probability_pct": 17.2,
     "climatology_pct": 24.3,
     "note": "experimental; compare with climatology and the test skill above"
    },
@@ -456,7 +456,7 @@
     }
    },
    "current_forecast": {
-    "as_of": "2026-12-09T02:38Z",
+    "as_of": "2026-12-09T16:44Z",
     "probability_pct": 5.7,
     "climatology_pct": 5.4,
     "note": "experimental; compare with climatology and the test skill above"
