@@ -1,7 +1,7 @@
 {
  "sample": false,
  "experimental": true,
- "generated_at": "2026-12-18T21:59:02Z",
+ "generated_at": "2026-12-19T01:17:36Z",
  "disclaimer": "Experimental activity-based forecast. Earthquakes cannot be predicted; do not use for safety decisions.",
  "regions": [
   {
@@ -13,20 +13,20 @@
    ],
    "target": "at least one M>=4.5 quake in the zone within 14 days",
    "feature_min_magnitude": 2.0,
-   "catalog_through": "2026-12-18",
+   "catalog_through": "2026-12-19",
    "windows": {
     "train": 5739,
     "validation": 1082,
-    "test": 2895
+    "test": 2896
    },
    "base_rate": {
     "train": 0.1014,
-    "test": 0.1161
+    "test": 0.116
    },
    "models": {
     "climatology": {
      "brier": 0.1028,
-     "log_loss": 0.3601,
+     "log_loss": 0.36,
      "auc": 0.5,
      "brier_skill_vs_climatology": 0.0,
      "skill_ci95": [
@@ -36,8 +36,8 @@
     },
     "clustering": {
      "brier": 0.1,
-     "log_loss": 0.352,
-     "auc": 0.6058844600755503,
+     "log_loss": 0.3519,
+     "auc": 0.6057396298363096,
      "brier_skill_vs_climatology": 0.0273,
      "skill_ci95": [
       -0.0763,
@@ -70,29 +70,29 @@
        "n": 289
       },
       {
-       "mean_predicted": 0.075,
+       "mean_predicted": 0.076,
        "observed": 0.066,
-       "n": 289
+       "n": 290
       },
       {
        "mean_predicted": 0.082,
        "observed": 0.076,
-       "n": 290
-      },
-      {
-       "mean_predicted": 0.094,
-       "observed": 0.118,
        "n": 289
       },
       {
-       "mean_predicted": 0.111,
-       "observed": 0.193,
+       "mean_predicted": 0.094,
+       "observed": 0.121,
        "n": 290
+      },
+      {
+       "mean_predicted": 0.111,
+       "observed": 0.19,
+       "n": 289
       },
       {
        "mean_predicted": 0.138,
        "observed": 0.183,
-       "n": 289
+       "n": 290
       },
       {
        "mean_predicted": 0.325,
@@ -102,16 +102,16 @@
      ]
     },
     "clustering_plus_b_value": {
-     "brier": 0.103,
-     "log_loss": 0.3598,
-     "auc": 0.5787847280373658,
-     "brier_skill_vs_climatology": -0.0014,
+     "brier": 0.1029,
+     "log_loss": 0.3597,
+     "auc": 0.5786609468005952,
+     "brier_skill_vs_climatology": -0.0015,
      "skill_ci95": [
-      -0.1289,
+      -0.129,
       0.1073
      ],
      "alert_rule": "alert when probability >= 0.105 (top 10% of validation days)",
-     "share_of_test_days_alerted": 0.327,
+     "share_of_test_days_alerted": 0.328,
      "precision": 0.171,
      "recall": 0.482,
      "lift_vs_random": 1.47,
@@ -139,27 +139,27 @@
       {
        "mean_predicted": 0.082,
        "observed": 0.083,
-       "n": 289
+       "n": 290
       },
       {
        "mean_predicted": 0.091,
        "observed": 0.062,
-       "n": 290
+       "n": 289
       },
       {
        "mean_predicted": 0.102,
        "observed": 0.121,
-       "n": 289
+       "n": 290
       },
       {
        "mean_predicted": 0.123,
        "observed": 0.176,
-       "n": 290
+       "n": 289
       },
       {
        "mean_predicted": 0.153,
        "observed": 0.159,
-       "n": 289
+       "n": 290
       },
       {
        "mean_predicted": 0.374,
@@ -170,13 +170,13 @@
     }
    },
    "current_forecast": {
-    "as_of": "2026-12-18T21:59Z",
-    "probability_pct": 9.1,
+    "as_of": "2026-12-19T01:17Z",
+    "probability_pct": 8.8,
     "climatology_pct": 10.1,
     "note": "experimental; compare with climatology and the test skill above"
    },
    "notes": [
-    "336 of 2895 test windows contained a target quake; windows overlap, so independent evidence is much smaller.",
+    "336 of 2896 test windows contained a target quake; windows overlap, so independent evidence is much smaller.",
     "Probabilities are from a clustering (aftershock-style) model. They are not predictions of a specific quake."
    ]
   },
@@ -189,20 +189,20 @@
    ],
    "target": "at least one M>=5.5 quake in the zone within 14 days",
    "feature_min_magnitude": 4.5,
-   "catalog_through": "2026-12-18",
+   "catalog_through": "2026-12-19",
    "windows": {
     "train": 5739,
     "validation": 1082,
-    "test": 2895
+    "test": 2896
    },
    "base_rate": {
     "train": 0.2432,
-    "test": 0.1655
+    "test": 0.1654
    },
    "models": {
     "climatology": {
      "brier": 0.1441,
-     "log_loss": 0.4665,
+     "log_loss": 0.4664,
      "auc": 0.5,
      "brier_skill_vs_climatology": 0.0,
      "skill_ci95": [
@@ -211,13 +211,13 @@
      ]
     },
     "clustering": {
-     "brier": 0.1457,
-     "log_loss": 0.4702,
-     "auc": 0.5119445519777682,
-     "brier_skill_vs_climatology": -0.0108,
+     "brier": 0.1456,
+     "log_loss": 0.4701,
+     "auc": 0.512101563127568,
+     "brier_skill_vs_climatology": -0.0107,
      "skill_ci95": [
-      -0.0427,
-      0.0221
+      -0.0426,
+      0.0222
      ],
      "alert_rule": "alert when probability >= 0.322 (top 10% of validation days)",
      "share_of_test_days_alerted": 0.072,
@@ -247,28 +247,28 @@
       },
       {
        "mean_predicted": 0.232,
-       "observed": 0.125,
-       "n": 289
+       "observed": 0.124,
+       "n": 290
       },
       {
        "mean_predicted": 0.242,
        "observed": 0.152,
-       "n": 290
+       "n": 289
       },
       {
        "mean_predicted": 0.254,
        "observed": 0.152,
-       "n": 289
-      },
-      {
-       "mean_predicted": 0.269,
-       "observed": 0.193,
        "n": 290
       },
       {
-       "mean_predicted": 0.288,
-       "observed": 0.163,
+       "mean_predicted": 0.269,
+       "observed": 0.19,
        "n": 289
+      },
+      {
+       "mean_predicted": 0.288,
+       "observed": 0.166,
+       "n": 290
       },
       {
        "mean_predicted": 0.351,
@@ -279,11 +279,11 @@
     },
     "clustering_plus_b_value": {
      "brier": 0.1465,
-     "log_loss": 0.4723,
-     "auc": 0.5023011171176154,
+     "log_loss": 0.4722,
+     "auc": 0.5024716193490265,
      "brier_skill_vs_climatology": -0.0164,
      "skill_ci95": [
-      -0.0555,
+      -0.0554,
       0.0226
      ],
      "alert_rule": "alert when probability >= 0.320 (top 10% of validation days)",
@@ -294,12 +294,12 @@
      "reliability_deciles": [
       {
        "mean_predicted": 0.172,
-       "observed": 0.217,
+       "observed": 0.214,
        "n": 290
       },
       {
-       "mean_predicted": 0.201,
-       "observed": 0.149,
+       "mean_predicted": 0.2,
+       "observed": 0.152,
        "n": 289
       },
       {
@@ -314,28 +314,28 @@
       },
       {
        "mean_predicted": 0.236,
-       "observed": 0.111,
-       "n": 289
+       "observed": 0.11,
+       "n": 290
       },
       {
        "mean_predicted": 0.246,
        "observed": 0.152,
-       "n": 290
-      },
-      {
-       "mean_predicted": 0.257,
-       "observed": 0.242,
        "n": 289
       },
       {
-       "mean_predicted": 0.269,
-       "observed": 0.148,
+       "mean_predicted": 0.257,
+       "observed": 0.241,
        "n": 290
+      },
+      {
+       "mean_predicted": 0.269,
+       "observed": 0.149,
+       "n": 289
       },
       {
        "mean_predicted": 0.286,
        "observed": 0.159,
-       "n": 289
+       "n": 290
       },
       {
        "mean_predicted": 0.365,
@@ -346,13 +346,13 @@
     }
    },
    "current_forecast": {
-    "as_of": "2026-12-18T21:59Z",
+    "as_of": "2026-12-19T01:17Z",
     "probability_pct": 19.6,
     "climatology_pct": 24.3,
     "note": "experimental; compare with climatology and the test skill above"
    },
    "notes": [
-    "479 of 2895 test windows contained a target quake; windows overlap, so independent evidence is much smaller.",
+    "479 of 2896 test windows contained a target quake; windows overlap, so independent evidence is much smaller.",
     "Probabilities are from a clustering (aftershock-style) model. They are not predictions of a specific quake.",
     "USGS records small quakes completely only above about M4 here, so b-value and micro-quake features are weak."
    ]
@@ -366,11 +366,11 @@
    ],
    "target": "at least one M>=5.5 quake in the zone within 14 days",
    "feature_min_magnitude": 4.0,
-   "catalog_through": "2026-12-18",
+   "catalog_through": "2026-12-19",
    "windows": {
     "train": 5739,
     "validation": 1082,
-    "test": 2895
+    "test": 2896
    },
    "base_rate": {
     "train": 0.0542,
@@ -388,9 +388,9 @@
      ]
     },
     "clustering": {
-     "brier": 0.0679,
-     "log_loss": 0.264,
-     "auc": 0.5134060477077237,
+     "brier": 0.0678,
+     "log_loss": 0.2639,
+     "auc": 0.5135464312307202,
      "brier_skill_vs_climatology": -0.0035,
      "skill_ci95": [
       -0.0175,
@@ -425,27 +425,27 @@
       {
        "mean_predicted": 0.057,
        "observed": 0.055,
-       "n": 289
+       "n": 290
       },
       {
        "mean_predicted": 0.059,
-       "observed": 0.124,
-       "n": 290
+       "observed": 0.125,
+       "n": 289
       },
       {
        "mean_predicted": 0.062,
        "observed": 0.097,
-       "n": 289
+       "n": 290
       },
       {
        "mean_predicted": 0.066,
-       "observed": 0.103,
-       "n": 290
+       "observed": 0.104,
+       "n": 289
       },
       {
        "mean_predicted": 0.073,
        "observed": 0.083,
-       "n": 289
+       "n": 290
       },
       {
        "mean_predicted": 0.1,
@@ -456,13 +456,13 @@
     }
    },
    "current_forecast": {
-    "as_of": "2026-12-18T21:59Z",
-    "probability_pct": 6.8,
+    "as_of": "2026-12-19T01:17Z",
+    "probability_pct": 6.9,
     "climatology_pct": 5.4,
     "note": "experimental; compare with climatology and the test skill above"
    },
    "notes": [
-    "210 of 2895 test windows contained a target quake; windows overlap, so independent evidence is much smaller.",
+    "210 of 2896 test windows contained a target quake; windows overlap, so independent evidence is much smaller.",
     "Probabilities are from a clustering (aftershock-style) model. They are not predictions of a specific quake.",
     "b-value could not be computed: fewer than 50 quakes per 90 days above the feature magnitude.",
     "USGS records small quakes completely only above about M4 here, so b-value and micro-quake features are weak."
