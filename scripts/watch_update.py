@@ -17,7 +17,7 @@ OUT = Path(os.environ.get("WATCH_OUT", "final"))
 FDSN = "https://earthquake.usgs.gov/fdsnws/event/1/query"
 FEEDS = ["https://www.tsunami.gov/events/xml/PHEBAtom.xml", "https://www.tsunami.gov/events/xml/PAAQAtom.xml"]
 CFG = dict(shallow_km=100, strong_shallow_km=70, l1_score=30, l1_shallow_mag=6.0,
-           l2_mag=6.5, window_h=48, l2_window_h=24, hit_mag=5.0, hit_window_h=24, min_write_gap_min=55)
+           l2_mag=6.5, window_h=48, l2_window_h=24, hit_mag=5.0, hit_window_h=24, min_write_gap_min=8)
 LABELS = {0: "Quiet", 1: "Standby", 2: "Active Watch", 3: "Official Bulletin"}
 DISCLAIMER = ("Experimental readiness indicator for research and preparedness. Not a tsunami warning and not a "
               "prediction. Always follow official PTWC / NTWC / JMA / INCOIS bulletins.")

@@ -1,7 +1,7 @@
 name: refresh
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,19 +18,29 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pandas scipy numpy
+      - id: k
+        run: echo "bucket=$(date -u +%Y%m%d)-$(( 10#$(date -u +%H) / 6 ))" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
         with:
           path: |
             data/quakes/*.csv.gz
             data/quakes/*.meta.json
-          key: quakes-${{ github.run_id }}
+          key: quakes-${{ steps.k.outputs.bucket }}
           restore-keys: quakes-
       - run: python scripts/quakes_update.py
-      - run: python scripts/quakes_model.py
+      - run: python scripts/watch_update.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+      - name: Model (only if older than 6 hours)
+        run: |
+          if python3 scripts/need_model.py; then python3 scripts/quakes_model.py; fi
       - name: Publish
         run: |
           mkdir -p final
-          cp data/exports/quakes/model_validation.json data/exports/quakes/recent_quakes.json final/
+          cp data/exports/quakes/recent_quakes.json final/
+          if [ -f data/exports/quakes/model_validation.json ]; then cp data/exports/quakes/model_validation.json final/; fi
           git config user.name "refresh-bot"
           git config user.email "refresh-bot@users.noreply.github.com"
           git add final
