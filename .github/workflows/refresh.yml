@@ -46,6 +46,6 @@ jobs:
           git add final
           if ! git diff --cached --quiet; then
             git commit -m "refresh $(date -u +%Y-%m-%dT%H:%MZ)"
-            git pull --rebase -q
+            git pull --rebase -X theirs -q
             git push
           fi
